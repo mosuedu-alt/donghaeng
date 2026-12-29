@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SKY 전 입학사정관의 내신 역전 계산기  · 동행교육</title>
+<meta property="og:title" content="SKY 전 입학사정관의 내신 역전 계산기 ">
+<meta property="og:description" content="지금 내신과 목표를 넣으면 남은 학기에 받아야 할 등급과 대학별 합불 도장이 나와요.">
+<meta property="og:image" content="https://mosuedu-alt.github.io/donghaeng/20270102-gyesan/hero.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FFFCF7;--text:#1F1A2E;--sub:#5F5970;--line:#EAE4DA;--main:#4457D0;--soft:#ECEFFF;--mint:#E8F8F1;--yellow:#FFF7DB;--red:#FFEDEE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 20px 190px}
+.hero{width:100%;height:auto;border-radius:22px;display:block;margin:6px 0 18px;border:1px solid var(--line)}
+.chip{display:inline-block;border:2px solid var(--main);color:var(--main);border-radius:999px;padding:4px 13px;font-weight:800;font-size:13px;background:#fff}
+h1{font-size:29px;line-height:1.32;font-weight:900;margin:12px 0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--main)}
+h2{font-size:22px;font-weight:900;margin:40px 0 10px;letter-spacing:-.02em;line-height:1.35}
+p,li{font-size:16px;line-height:1.7}
+p{margin:8px 0}
+b{font-weight:800}
+.pin{font-weight:800;font-size:17px;line-height:1.55;margin:0 0 6px}
+.intro{color:var(--sub);margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;color:var(--sub)}
+.callout{display:flex;gap:12px;border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--soft)}
+.callout .ic{font-size:20px;line-height:1.5}
+.callout .bd{flex:1;min-width:0}
+.callout p{margin:0 0 6px}.callout p:last-child{margin:0}
+.callout .tt{font-weight:900}
+.callout.red{background:var(--red)}.callout.yellow{background:var(--yellow)}.callout.mint{background:var(--mint)}
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;font-size:16px;line-height:1.55;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:0 0 26px;height:26px;margin:0;border:2px solid #B9BFE6;border-radius:8px;background:#fff;cursor:pointer}
+.chk input:checked{background:var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--main)}
+.chk input:focus-visible{outline:3px solid #A9B4F5}
+.chk:has(input:checked){background:var(--soft);border-color:#C5CDF8}
+.chk small{display:block;font-size:14.5px;color:var(--sub);margin-top:3px}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13.5px;font-weight:900;color:#fff;margin-right:4px}
+.tag.k{background:#4457D0}.tag.j{background:#D1434C}
+.write{display:block;margin:12px 0;font-weight:800;font-size:16px}
+.write input{display:block;width:100%;margin-top:6px;border:1px solid #CFC8BC;border-radius:12px;padding:13px;font:500 16px Pretendard,sans-serif;background:#fff;color:var(--text)}
+.saved{font-size:14px;color:var(--sub)}
+.card{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.card .no{flex:0 0 40px;height:40px;border-radius:12px;background:var(--main);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.card .bd{flex:1;min-width:0}
+.card .tt{font-weight:900;font-size:17px;margin:0 0 2px;line-height:1.45}
+.card p{font-size:15.5px;line-height:1.6;margin:3px 0}
+.go{display:block;text-align:center;background:var(--soft);color:#3345B8;font-weight:900;text-decoration:none;border-radius:12px;padding:12px;margin-top:10px;font-size:16px}
+.src{color:var(--sub);font-size:13.5px;line-height:1.65;margin-top:28px;border-top:1px dashed #D9D2C6;padding-top:16px}
+.room{background:#FFE14A;border:2px solid #F5C400;border-radius:20px;padding:20px 20px 22px;margin:18px 0 24px}
+.room p,.room li{font-weight:700;font-size:16px;line-height:1.65;margin:0 0 12px}
+.room .t{font-size:20px;font-weight:900;line-height:1.4;margin:0 0 4px}
+.room .s{font-size:17px;font-weight:900;color:#B52A0B;margin:0 0 14px}
+.room ul{list-style:none;padding:0;margin:0 0 16px}
+.room li{margin:8px 0}
+.room .join{display:block;text-align:center;background:#1F1A2E;color:#FFE14A;font-weight:900;font-size:17px;text-decoration:none;padding:16px 10px;border-radius:14px}
+.below{background:#fff;border:2px dashed #1F1A2E;border-radius:16px;text-align:center;font-size:18px;font-weight:900;padding:14px 16px;margin:0 0 26px}
+.cta{display:block;text-align:center;margin:36px 0 8px;background:#FEE500;color:#191919;font-weight:900;text-decoration:none;padding:17px 10px;border-radius:16px;font-size:17px}
+.cta-sub{text-align:center;color:var(--sub);font-size:14px;margin:0}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#E02424;border-top:2px solid #B91C1C;box-shadow:0 -6px 20px rgba(43,35,64,.12)}
+.dock .in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.dock .lbl{font-size:15px;font-weight:800;color:#fff;line-height:1.3;text-align:center}
+.dock .lbl b{color:#FFE14A}
+.dock a{background:#111;color:#fff;font-weight:900;font-size:17.5px;text-align:center;text-decoration:none;border-radius:16px;padding:17px 10px;box-shadow:0 4px 0 #7F1212}
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="hero.jpg" width="1080" height="920" alt="동행교육 새싹 캐릭터">
+  <span class="chip">고1·고2 엄마 필독</span>
+  <h1>SKY 전 입학사정관의<br><em>내신 역전<br>계산기</em></h1>
+  <section class="room">
+    <p class="t">📢 [동행 입시 커뮤니티]</p>
+    <p class="s">학부모님 모집합니다!</p>
+    <p>자녀의 목표 대학을 향해 함께 걸어갈 학부모님들을 모십니다 🙌</p>
+    <p style="margin-bottom:0">✅ 이런 걸 함께합니다</p>
+    <ul>
+      <li>📰 매일 — 입시 뉴스 &amp; 주요 정보 공유</li>
+      <li>💡 매주 — 입시 꿀팁 &amp; 방향성 정리</li>
+      <li>🎯 매월 — 1가정 선정, 자녀 목표 대학·전형 실제 합격생과 학습 방향 컨설팅</li>
+      <li>💬 입시 관련 질문·소통 자유롭게!</li>
+    </ul>
+    <a class="join" href="https://open.kakao.com/o/gGF4WrZi">💬 2028 입시정보방 들어가기</a>
+  </section>
+  <p class="below">👇 자료는 바로 아래에 있어요</p>
+  <p class="pin">📌 숫자만 넣으면 바로 나와요.</p>
+  <p class="intro">2022 개정 교육과정, 5등급제 내신인 고1과 고2가 쓰는 계산기예요.</p>
+  <div class="meta"><span>🧮 남은 학기 필요 등급</span><span>🏫 대학 128곳 합불 도장</span><span>📚 학과 8개</span><span>⏳ 미루면 생기는 일</span></div>
+
+  <style>
+.calc{background:#fff;border:2px solid var(--main);border-radius:20px;padding:18px 16px;margin:14px 0}
+.calc label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:17px;margin:10px 0}
+.calc input,.calc select{width:138px;border:1px solid #B9BFE6;border-radius:12px;padding:12px;font:800 18px Pretendard,sans-serif;text-align:center;background:#fff;color:var(--text)}
+.calc select{width:170px}
+.calc input:focus,.calc select:focus{outline:3px solid #A9B4F5}
+.goal{border-top:1px dashed #C5CDF8;margin-top:14px;padding-top:8px}
+.res{background:var(--soft);border-radius:18px;padding:18px 16px;margin:14px 0}
+.res .bigx{font-size:46px;font-weight:900;color:var(--main);line-height:1.15;letter-spacing:-.03em}
+.res .bad{color:#D1333B}
+.res p{margin:4px 0}
+.wait{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:11px 14px;margin-top:8px;font-size:16px;font-weight:700}
+.wait b{white-space:nowrap}
+.u{display:grid;grid-template-columns:1fr 62px 62px;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:7px 0}
+.u b{font-size:16.5px}.u small{display:block;color:var(--sub);font-size:13.5px;line-height:1.4}
+.st{color:#fff;border-radius:8px;text-align:center;font-weight:900;font-size:14.5px;padding:5px 0}
+.uh{background:none;border:0;padding:0 12px;margin:12px 0 0;font-weight:800;font-size:14.5px;color:var(--sub);text-align:center}
+.cnt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cnt label{display:block;text-align:center;font-size:14px;margin:0}.cnt input{width:100%;padding:11px 2px;margin-top:4px}
+</style>
+  <h2>✍️ 우리 아이 내신 넣기</h2>
+  <p>학기마다 <b>평균 등급</b>만 넣으세요. 아직 안 본 학기는 비워 두면 돼요.</p>
+  <div class="calc" id="calc">
+    <label>고1 1학기<input data-s="0" inputmode="decimal" maxlength="4" placeholder="2.5" aria-label="고1 1학기 평균 등급"></label>
+    <label>고1 2학기<input data-s="1" inputmode="decimal" maxlength="4" placeholder="2.5" aria-label="고1 2학기 평균 등급"></label>
+    <label>고2 1학기<input data-s="2" inputmode="decimal" maxlength="4" placeholder="비워 두기" aria-label="고2 1학기 평균 등급"></label>
+    <label>고2 2학기<input data-s="3" inputmode="decimal" maxlength="4" placeholder="비워 두기" aria-label="고2 2학기 평균 등급"></label>
+    <label>고3 1학기<input data-s="4" inputmode="decimal" maxlength="4" placeholder="비워 두기" aria-label="고3 1학기 평균 등급"></label>
+    <div class="goal"><label>목표 등급<input id="goal" inputmode="decimal" maxlength="4" placeholder="2.0"></label>
+    <label>가고 싶은 학과<select id="dept"><option>경영</option><option>전자공학</option><option>컴퓨터</option><option>기계공학</option><option>간호</option><option>생명과학</option><option>유아교육</option><option>국어국문</option></select></label></div>
+  </div>
+  <p class="saved" id="ex"></p>
+  <div class="res" id="r1" aria-live="polite"></div>
+  <h2>🏫 대학별 합불 도장</h2>
+  <div id="r2"></div>
+  <div class="callout yellow"><div class="ic">⚠️</div><div class="bd"><p class="tt">도장은 참고값이에요</p><p>작년 합격선은 9등급제라서, 5등급제 내신을 9등급으로 <b>바꿔서</b> 비교했어요.</p><p>수능 최저와 반영 과목은 대학마다 달라요. 도장만 보고 원서를 정하면 안 됩니다.</p></div></div>
+  <h2>🧮 학기 평균을 모른다면</h2>
+  <p>등급마다 <b>몇 과목</b>인지 세어서 넣으세요. A, B, C만 나오는 과목은 빼요.</p>
+  <div class="calc"><div class="cnt"><label>1등급<input data-c="1" inputmode="numeric" maxlength="2" placeholder="0"></label><label>2등급<input data-c="2" inputmode="numeric" maxlength="2" placeholder="0"></label><label>3등급<input data-c="3" inputmode="numeric" maxlength="2" placeholder="0"></label><label>4등급<input data-c="4" inputmode="numeric" maxlength="2" placeholder="0"></label><label>5등급<input data-c="5" inputmode="numeric" maxlength="2" placeholder="0"></label></div><p id="avg" style="font-weight:900;font-size:18px;text-align:center;margin:14px 0 0">과목 수를 넣으면 평균이 나와요</p></div>
+  <h2>🔥 결과 보고 이렇게 하세요</h2>
+  <div class="card"><div class="no" style="background:#2E8B45;font-size:15px;white-space:nowrap;padding:0 7px">쉬움</div><div class="bd"><p class="tt">필요한 등급이 지금보다 0.3 안쪽</p><p>등급이 바뀌기 직전인 과목 <b>하나</b>를 고르세요.</p><p>8과목이면 한 과목이 한 등급만 올라도 그 학기 평균이 0.125 좋아져요.</p></div></div>
+  <div class="card"><div class="no" style="background:#C9620A;font-size:15px;white-space:nowrap;padding:0 7px">빡셈</div><div class="bd"><p class="tt">필요한 등급이 지금보다 0.3에서 0.7</p><p>8과목이면 <b>세 과목에서 여섯 과목</b>이 한 등급씩 올라야 해요.</p><p>지난 시험지를 꺼내 <b>아깝게 틀린 과목</b>부터 줄을 세우세요.</p></div></div>
+  <div class="card"><div class="no" style="background:#E5383B;font-size:15px;white-space:nowrap;padding:0 7px">위험</div><div class="bd"><p class="tt">0.7 넘게 올려야 하거나 "불가능"</p><p>목표를 다시 잡거나, 학과를 바꿔 도장을 다시 찍어 보세요.</p><p>내신만 보는 전형 말고 다른 전형도 같이 보세요. 포기하라는 뜻이 아니에요.</p></div></div>
+  <h2>📌 오늘 정할 것</h2>
+  <label class="write">다음 학기에 올릴 과목 하나<input type="text"></label>
+  <label class="write">그 과목 지난 점수와 목표 점수<input type="text"></label>
+  <label class="write">도장이 바뀌는 대학 한 곳<input type="text"></label>
+  <p class="saved">적은 내용은 이 휴대폰에만 남고 저희에게 오지 않아요.</p>
+  <p class="src">남은 학기 등급은 다섯 학기를 똑같은 비중으로 놓고 계산했어요. 실제로는 과목 단위 수와 대학별 반영 방법에 따라 달라져요. 작년 합격선은 2026학년도 수시 학생부교과전형에 최종 등록한 학생 100명 가운데 70등의 내신(9등급제)이고, 대입정보포털 어디가에서 모았어요. 지역인재, 농어촌, 기회균형, 면접 전형은 뺐고, 대학마다 많이 뽑는 전형 하나만 넣었어요. 9등급제로 바꾸는 표는 경기진학지도협의회 63개 학교 16,110명의 고1 성적으로 만든 참고값(1.0~3.0)이에요. 도장 기준은 저희가 정했어요. 합격선보다 0.6 넘게 모자라면 불합격, 0.3 넘게 모자라면 상향, 0.3 안쪽이거나 비슷하면 소신, 0.1 이상 여유 있으면 적정이에요. 합격을 보장하지 않습니다.</p>
+  <script>
+document.addEventListener('DOMContentLoaded',function(){
+var D={"경영":[["연세대","경영학과",1.28,"추천형"],["고려대","경영대학",1.48,"학교추천"],["이화여대","경영학부",1.58,"고교추천전형"],["한양대","경영학부",1.6,"추천형"],["성균관대","경영학과",1.74,"학교장추천"],["숙명여대","경영학부",1.94,"지역균형선발전형"],["건국대","경영학과",2.0,"KU지역균형"],["홍익대","경영학부",2.0,"학교장추천자전형"],["세종대","경영학부",2.14,"지역균형 전형"],["숭실대","경영학부",2.16,"학생부우수자전형"],["인하대","경영학과",2.26,"지역균형"],["명지대","경영학전공",2.37,"학교장추천전형"],["아주대","경영학과",2.38,"고교추천전형"],["가톨릭대","경영학과",2.39,"지역균형전형"],["성결대","경영학과",2.4,"교과성적우수자전형"],["평택대","경영학과",2.44,"PTU교과"],["부산대","경영학과",2.56,"학생부교과전형"],["경북대","경영학부",2.64,"교과우수자전형"],["중부대","경영학전공",2.7,"학생부우수자"],["한양대 ERICA","경영학부",2.73,"지역균형선발"],["서울여대","경영학과",2.77,"교과우수자전형"],["상명대","경영학부",2.79,"고교추천전형"],["순천향대","경영학과",2.86,"교과우수자전형"],["삼육대","경영학과",2.93,"학교장추천"],["경기대","경영학부",2.98,"학교장추천전형"],["국립부경대","경영학부",3.06,"교과성적우수인재"],["제주대","경영학과",3.13,"일반학생 전형"],["충남대","경영학부",3.15,"일반전형"],["대진대","경영학과",3.2,"학교장추천전형"],["남서울대","경영학과",3.23,"일반전형"],["동아대","경영학과",3.25,"교과성적우수자전형"],["전남대","경영학부",3.3,"일반"],["국립한국교통대","경영학과",3.35,"일반전형"],["협성대","경영학과",3.38,"학생부교과우수자전형"],["국립공주대","경영학과",3.47,"일반전형"],["경상국립대","경영학부",3.55,"일반전형"],["청운대","경영학과",3.6,"일반전형"],["건국대 글로컬","경영학과",3.64,"교과우수전형"],["계명대","경영학과",3.76,"일반전형"],["청주대","경영학과",3.88,"일반전형"],["호서대","경영학과",3.93,"학생부전형"],["영남대","경영학과",3.94,"일반학생전형"],["한라대","경영학과",3.96,"일반학생 교과중심"],["경성대","경영학과",4.0,"일반계고교과전형"],["동의대","경영학과",4.0,"일반고교과전형"],["한림대","경영대학",4.05,"교과우수자전형"],["한국기술교육대","경영학부",4.16,"일반"],["대구가톨릭대","경영학과",4.17,"교과전형"],["국립강릉원주대","경영학과",4.19,"일반교과"],["한남대","경영학과",4.35,"일반전형"],["목원대","경영학부",4.38,"교과전형"],["한경국립대","경영학전공",4.44,"일반전형"],["대구대","경영학부",4.52,"일반전형"],["동서대","경영학부",4.7,"일반계교과전형"],["상지대","경영학과",4.88,"수시-교과일반"],["국립금오공과대","경영학과",5.07,"학생부교과전형"],["가톨릭관동대","경영학전공",5.07,"일반전형"],["조선대","경영학부",5.17,"일반전형"],["국립경국대","경영학부",5.18,"일반학생전형"],["경남대","경영학부",5.2,"일반전형"],["대전대","경영학부",5.25,"교과중점전형"],["국립군산대","경영학부",5.35,"일반전형"],["선문대","경영학과",5.43,"일반전형"],["나사렛대","경영학과",5.45,"일반학생"],["신라대","경영학과",5.5,"일반고교과전형"],["동명대","경영학과",5.5,"일반고교과전형"],["세명대","경영학과",5.6,"일반전형"],["국립목포대","경영학부",5.63,"교과일반전형"],["국립창원대","경영학과",5.72,"학업성적우수자전형"],["서원대","경영학부",5.8,"일반전형"]],"전자공학":[["연세대","전기전자공학부",1.21,"추천형"],["고려대","전기전자공학부",1.22,"학교추천"],["서강대","전자공학과",1.37,"지역균형"],["건국대","전기전자공학부",1.42,"KU지역균형"],["서울과학기술대","전자공학과",1.82,"고교추천전형"],["아주대","전자공학과",1.88,"고교추천전형"],["인하대","전기전자공학부",1.95,"지역균형"],["충남대","전자공학과",1.98,"일반전형"],["명지대","전기전자공학부",2.19,"학교장추천전형"],["경북대","전자공학부",2.2,"교과우수자전형"],["충북대","전자공학과",2.35,"학생부교과전형"],["광운대","전자공학과",2.43,"지역균형전형"],["한양대 ERICA","전자공학부",2.43,"지역균형선발"],["경기대","전자공학부",2.95,"학교장추천전형"],["강원대","전자공학과",3.43,"일반교과전형"],["국립금오공과대","전자공학부",3.6,"학생부교과전형"],["국립한밭대","전자공학과",3.62,"학생부교과전형"],["동아대","전자공학과",3.67,"교과성적우수자전형"],["영남대","전자공학과",3.76,"일반학생전형"],["경상국립대","전자공학부",3.9,"일반전형"],["국립창원대","전자공학과",3.9,"학업성적우수자전형"],["순천향대","전자공학과",3.93,"교과우수자전형"],["청운대","전자공학과",4.0,"일반전형"],["국립한국교통대","전자공학과",4.19,"일반전형"],["호서대","전자공학과",4.27,"학생부전형"],["경성대","전자공학과",4.3,"일반계고교과전형"],["계명대","전자공학과",4.3,"일반전형"],["한경국립대","전자공학전공",4.36,"일반전형"],["청주대","전자공학과",4.38,"일반전형"],["남서울대","전자공학과",4.53,"일반전형"],["제주대","전자공학과",4.74,"일반학생 전형"],["동의대","전자공학과",4.83,"일반고교과전형"],["조선대","전자공학과",5.07,"일반전형"],["선문대","전자공학과",5.1,"일반전형"],["국립군산대","전자공학과",5.76,"일반전형"]],"컴퓨터":[["이화여대","컴퓨터공학과",1.6,"고교추천전형"],["고려대","컴퓨터학과",1.69,"학교추천"],["건국대","컴퓨터공학부",1.72,"KU지역균형"],["홍익대","컴퓨터공학과",1.8,"학교장추천자전형"],["서강대","컴퓨터공학과",1.96,"지역균형"],["숭실대","컴퓨터학부",2.05,"학생부우수자전형"],["서울과학기술대","컴퓨터공학과",2.13,"고교추천전형"],["세종대","컴퓨터공학과",2.13,"지역균형 전형"],["인하대","컴퓨터공학과",2.28,"지역균형"],["단국대","컴퓨터공학과",2.41,"지역균형선발"],["명지대","컴퓨터공학전공",2.59,"학교장추천전형"],["충북대","컴퓨터공학과",2.8,"학생부교과전형"],["성결대","컴퓨터공학과",2.8,"교과성적우수자전형"],["고려대(세종)","컴퓨터소프트웨어학과",2.85,"일반전형"],["안양대","컴퓨터공학과",2.94,"아리학생부교과전형"],["국립부경대","컴퓨터공학전공",3.12,"교과성적우수인재"],["강남대","컴퓨터공학부",3.13,"지역균형전형"],["한양대 ERICA","컴퓨터학부",3.38,"지역균형선발"],["수원대","컴퓨터공학부",3.43,"교과우수전형"],["청운대","컴퓨터공학과",3.6,"일반전형"],["강원대","컴퓨터공학과",3.65,"일반교과전형"],["영남대","컴퓨터공학전공",3.7,"일반학생전형"],["한국기술교육대","컴퓨터공학부",3.74,"일반"],["동아대","컴퓨터공학과",3.75,"교과성적우수자전형"],["협성대","컴퓨터공학과",3.92,"학생부교과우수자전형"],["국립금오공과대","컴퓨터공학부",3.95,"학생부교과전형"],["건국대 글로컬","컴퓨터공학과",3.96,"교과우수전형"],["삼육대","컴퓨터공학부",4.03,"학교장추천"],["제주대","컴퓨터공학과",4.18,"일반학생 전형"],["국립공주대","컴퓨터공학과",4.19,"일반전형"],["경상국립대","컴퓨터공학부",4.2,"일반전형"],["국립한국교통대","컴퓨터공학과",4.22,"일반전형"],["남서울대","컴퓨터소프트웨어학과",4.23,"일반전형"],["순천향대","컴퓨터소프트웨어공학과",4.26,"교과우수자전형"],["계명대","컴퓨터공학과",4.27,"일반전형"],["한경국립대","컴퓨터공학전공",4.43,"일반전형"],["국립목포해양대","컴퓨터공학과",4.44,"누구나"],["한남대","컴퓨터공학과",4.49,"일반전형"],["경성대","컴퓨터공학과",4.5,"일반계고교과전형"],["서울신학대","컴퓨터공학과",4.52,"일반전형"],["동서대","컴퓨터공학부",4.8,"일반계교과전형"],["국립창원대","컴퓨터공학과",4.83,"학업성적우수자전형"],["경남대","컴퓨터공학부",5.2,"일반전형"],["동명대","컴퓨터공학과",5.5,"일반고교과전형"],["상지대","컴퓨터공학과",5.51,"수시-교과일반"],["선문대","컴퓨터공학부",5.57,"일반전형"],["백석대","컴퓨터공학부",5.59,"일반"],["세명대","컴퓨터학부",5.6,"일반전형"]],"기계공학":[["고려대","기계공학부",1.29,"학교추천"],["연세대","기계공학부",1.3,"추천형"],["서강대","기계공학과",1.41,"지역균형"],["한양대","기계공학부",1.41,"추천형"],["중앙대","기계공학부",1.56,"지역균형전형"],["세종대","기계공학과",1.98,"지역균형 전형"],["서울과학기술대","기계공학과",2.0,"고교추천전형"],["아주대","기계공학과",2.06,"고교추천전형"],["인하대","기계공학과",2.08,"지역균형"],["국민대","기계공학부",2.15,"교과성적우수자전형"],["숭실대","기계공학부",2.19,"학생부우수자전형"],["단국대","기계공학과",2.25,"지역균형선발"],["경북대","기계공학부",2.41,"교과우수자전형"],["부산대","기계공학부",2.44,"학생부교과전형"],["충남대","기계공학부",2.48,"일반전형"],["한양대 ERICA","기계공학과",2.56,"지역균형선발"],["충북대","기계공학부",2.67,"학생부교과전형"],["한국공학대","기계공학과",2.77,"지역균형"],["국립부경대","기계공학부",3.06,"교과성적우수인재"],["전남대","기계공학부",3.07,"일반"],["순천향대","기계공학과",3.55,"교과우수자전형"],["한국기술교육대","기계공학부",3.58,"일반"],["국립한밭대","기계공학과",3.62,"학생부교과전형"],["동아대","기계공학과",3.75,"교과성적우수자전형"],["호서대","기계공학과",3.77,"학생부전형"],["경상국립대","기계공학부",3.79,"일반전형"],["수원대","기계공학부",3.9,"고교추천전형"],["국립금오공과대","기계공학부",4.0,"학생부교과전형"],["국립한국교통대","기계공학과",4.02,"일반전형"],["영남대","기계공학부",4.19,"일반학생전형"],["경남대","기계공학부",4.3,"일반전형"],["동의대","기계공학과",4.5,"일반고교과전형"],["한경국립대","기계공학전공",4.55,"일반전형"],["대구가톨릭대","기계공학과",4.67,"교과전형"],["계명대","기계공학과",4.68,"일반전형"],["선문대","기계공학과",4.9,"일반전형"],["한남대","기계공학과",4.96,"일반전형"],["조선대","기계공학과",5.72,"일반전형"]],"간호":[["연세대","간호학과",1.39,"추천형"],["고려대","간호대학",1.41,"학교추천"],["대구가톨릭대","간호학과",1.67,"교과전형"],["중앙대","간호학과",1.68,"지역균형전형"],["인제대","간호학과",1.7,"학생부교과전형"],["아주대","간호학과",1.75,"고교추천전형"],["경희대","간호학과",1.77,"지역균형전형"],["성신여대","간호학과",1.79,"지역균형"],["호서대","간호학과",1.87,"학생부전형"],["경북대","간호학과",1.9,"교과우수자전형"],["인하대","간호학과",1.91,"지역균형"],["부산가톨릭대","간호학과",1.92,"교과성적우수자전형"],["전남대","간호학과",1.94,"일반"],["계명대","간호학과",1.97,"일반전형"],["충남대","간호학과",1.98,"일반전형"],["삼육대","간호학과",1.98,"학교장추천"],["동서대","간호학과",2.0,"일반계교과전형"],["순천향대","간호학과",2.0,"교과우수자전형"],["대구대","간호학과",2.07,"일반전형"],["남서울대","간호학과",2.1,"일반전형"],["국립군산대","간호학부",2.13,"일반전형"],["대진대","간호학과",2.13,"학생부우수자전형"],["전주대","간호학과",2.21,"일반학생전형"],["전북대","간호학과",2.23,"일반학생 전형"],["건국대 글로컬","간호학과",2.23,"교과우수전형"],["차의과학대","간호대학",2.24,"지역균형선발전형"],["동아대","간호학과",2.25,"교과성적우수자전형"],["신라대","간호학과",2.3,"일반고교과전형"],["고신대","간호학과",2.32,"일반고전형"],["동의대","간호학과",2.33,"일반고교과전형"],["부산대","간호학과",2.34,"학생부교과전형"],["한림대","간호학과",2.39,"교과우수자전형"],["화성의과학대","간호학과",2.44,"일반학생전형"],["대구한의대","간호학과",2.5,"일반전형"],["중부대","간호학과",2.5,"학생부우수자"],["동명대","간호학과",2.5,"일반고교과전형"],["백석대","간호학과",2.51,"일반"],["강원대","간호학과",2.54,"일반교과전형"],["선문대","간호학과",2.57,"일반전형"],["한서대","간호학과",2.6,"전형1"],["대전대","간호학과",2.64,"교과중점전형"],["국립경국대","간호학부",2.67,"일반학생전형"],["경성대","간호학과",2.7,"일반계고교과전형"],["경일대","간호학과",2.72,"일반전형"],["한세대","간호학과",2.8,"학생부 교과우수자"],["국립한국교통대","간호학과",2.83,"일반전형"],["상지대","간호학과",2.84,"수시-교과일반"],["조선대","간호학과",2.84,"일반전형"],["세명대","간호학과",2.93,"일반전형"],["경상국립대","간호학과",2.97,"일반전형"],["국립창원대","간호학과",3.0,"학업성적우수자전형"],["경남대","간호학과",3.0,"일반전형"],["동양대","간호학과",3.0,"일반전형Ⅰ"],["수원대","간호학과",3.0,"고교추천전형"],["가톨릭관동대","간호학과",3.04,"일반전형"],["나사렛대","간호학과",3.09,"일반학생"],["국립공주대","간호학과",3.15,"일반전형"],["국립부경대","간호학과",3.22,"교과성적우수인재"],["제주대","간호학과",3.23,"일반학생 전형"],["원광대","간호학과",3.29,"일반전형"],["울산대","간호학과",3.37,"일반교과 전형"],["중원대","간호학과",3.46,"일반전형Ⅰ"],["청운대","간호학과",3.47,"일반전형"],["국립목포대","간호학과",3.48,"교과일반전형"],["경운대","간호학과",3.5,"교과2전형"],["가톨릭꽃동네대","간호학과",3.67,"일반학생전형"],["강서대","간호학과",3.86,"일반학생"],["김천대","간호학과",3.92,"일반교과전형"],["한국성서대","간호학과",3.97,"일반학생전형"],["극동대","간호학과",4.0,"일반학생"],["예수대","간호학부",4.06,"일반학생전형"],["창신대","간호학과",4.3,"일반계고교"],["목포가톨릭대","간호학과",4.35,"일반학생전형"],["호남대","간호학과",4.39,"일반고전형"],["광주대","간호학과",4.63,"일반학생"],["초당대","간호학과",5.25,"일반학생전형"],["동신대","간호학과",5.34,"일반전형"],["광주여대","간호학과",5.53,"일반학생전형Ⅱ"],["송원대","간호학과",5.6,"인성우수자-일반전형"],["호원대","간호학과",6.0,"일반전형"]],"생명과학":[["서강대","생명과학과",1.25,"지역균형"],["고려대","생명과학부",1.26,"학교추천"],["동국대","생명과학과",1.3,"학교장추천인재"],["성균관대","생명과학과",1.44,"학교장추천"],["한양대","생명과학과",1.45,"추천형"],["서울시립대","생명과학과",1.57,"지역균형선발전형"],["이화여대","생명과학과",1.97,"고교추천전형"],["부산대","생명과학과",3.13,"학생부교과전형"],["강원대","생명과학과",3.29,"일반교과전형"],["순천향대","생명과학과",3.44,"교과우수자전형"],["국립공주대","생명과학과",3.62,"일반전형"],["한림대","생명과학과",3.96,"교과우수자전형"],["경상국립대","생명과학부",3.99,"일반전형"],["영남대","생명과학과",4.17,"일반학생전형"],["계명대","생명과학과",4.32,"일반전형"],["국립강릉원주대","생명과학과",4.54,"일반교과"],["조선대","생명과학과",5.4,"일반전형"],["국립군산대","생명과학과",5.48,"일반전형"]],"유아교육":[["이화여대","유아교육과",1.83,"고교추천전형"],["중앙대","유아교육과",1.89,"지역균형전형"],["성신여대","유아교육과",2.39,"지역균형"],["목원대","유아교육과",2.75,"교과전형"],["성결대","유아교육과",2.8,"교과성적우수자전형"],["중부대","유아교육과",2.9,"학생부우수자"],["안양대","유아교육과",3.07,"아리학생부교과전형"],["대구대","유아교육과",3.11,"일반전형"],["계명대","유아교육과",3.25,"일반전형"],["덕성여대","유아교육과",3.3,"고교추천전형"],["국립한국교통대","유아교육학과",3.31,"일반전형"],["대구가톨릭대","유아교육과",3.33,"교과전형"],["호서대","유아교육과",3.37,"학생부전형"],["동양대","유아교육과",3.5,"일반전형Ⅰ"],["총신대","유아교육과",3.6,"교과우수자"],["경상국립대","유아교육과",3.66,"일반전형"],["국립공주대","유아교육과",3.7,"일반전형"],["경남대","유아교육과",3.7,"일반전형"],["영남대","유아교육과",3.79,"일반학생전형"],["순천향대","유아교육과",3.81,"교과우수자전형"],["고신대","유아교육과",3.88,"일반고전형"],["경성대","유아교육과",3.9,"일반계고교과전형"],["신라대","유아교육과",3.9,"일반고교과전형"],["동의대","유아교육과",3.91,"일반고교과전형"],["국립경국대","유아교육과",3.98,"일반학생전형"],["국립창원대","유아교육과",4.03,"학업성적우수자전형"],["건국대 글로컬","유아교육과",4.03,"교과우수전형"],["서울신학대","유아교육과",4.06,"일반전형"],["김천대","유아교육과",4.07,"일반교과전형"],["인제대","유아교육과",4.1,"학생부교과전형"],["건양대","유아교육과",4.12,"일반학생전형 교과"],["서원대","유아교육과",4.2,"일반전형"],["우송대","유아교육과",4.42,"교과중심전형"],["백석대","유아교육과",4.46,"일반"],["동명대","유아교육과",4.5,"일반고교과전형"],["원광대","유아교육과",4.53,"일반전형"],["상지대","유아교육학과",4.6,"수시-교과일반"],["창신대","유아교육과",5.28,"일반계고교"],["광신대","유아교육과",6.0,"기독인재양성 특별전형"],["남부대","유아교육과",6.0,"일반학생"]],"국어국문":[["연세대","국어국문학과",1.35,"추천형"],["고려대","국어국문학과",1.44,"학교추천"],["이화여대","국어국문학과",1.69,"고교추천전형"],["성균관대","국어국문학과",1.77,"학교장추천"],["경희대","국어국문학과",1.96,"지역균형전형"],["국민대","국어국문학전공",2.16,"교과성적우수자전형"],["숭실대","국어국문학과",2.33,"학생부우수자전형"],["단국대","국어국문학과",2.39,"지역균형선발"],["안양대","국어국문학과",2.48,"아리학생부교과전형"],["경북대","국어국문학과",2.58,"교과우수자전형"],["가톨릭대","국어국문학과",2.76,"지역균형전형"],["성결대","국어국문학과",2.8,"교과성적우수자전형"],["전남대","국어국문학과",3.07,"일반"],["충남대","국어국문학과",3.08,"일반전형"],["서울여대","국어국문학과",3.13,"교과우수자전형"],["부산대","국어국문학과",3.24,"학생부교과전형"],["경기대","국어국문학과",3.34,"학교장추천전형"],["국립부경대","국어국문학과",3.4,"교과성적우수인재"],["강원대","국어국문학과",3.47,"일반교과전형"],["전북대","국어국문학과",3.78,"일반학생 전형"],["경상국립대","국어국문학과",3.96,"일반전형"],["계명대","국어국문학과",4.22,"일반전형"],["영남대","국어국문학과",4.37,"일반학생전형"],["국립강릉원주대","국어국문학과",4.59,"일반교과"],["동의대","국어국문학과",4.66,"일반고교과전형"],["국립창원대","국어국문학과",4.77,"학업성적우수자전형"],["제주대","국어국문학과",4.8,"일반학생 전형"],["국립군산대","국어국문학과",5.37,"일반전형"]]},V=[1.39, 1.53, 1.73, 1.87, 2.03, 2.18, 2.31, 2.45, 2.61, 2.73, 2.88, 3.0, 3.16, 3.28, 3.41, 3.54, 3.68, 3.8, 3.95, 4.08, 4.21, 4.34, 4.48, 4.61, 4.75],C={'불합격':'#D93B3B','상향':'#C9620A','소신':'#3D4FD1','적정':'#1E8A4C'},N='20270102-gyesan';
+var $=function(q){return document.querySelector(q)},A=function(q){return [].slice.call(document.querySelectorAll(q))};
+var num=function(e){var v=parseFloat(String(e.value).replace(',','.'));return v>=1&&v<=5?v:null};
+var f=function(x){return (Math.round(x*100+1e-6)/100).toFixed(2)};
+function to9(g){if(g<1||g>3.0001)return null;var x=(g-1)*12,i=Math.min(23,Math.floor(x+1e-9));return V[i]+(V[i+1]-V[i])*(x-i)}
+function st(cut,g){var n=to9(g);if(n===null)return null;var d=Math.round((n-cut)*100)/100;return d>.6?'불합격':d>.3?'상향':d>-.1?'소신':'적정'}
+function badge(s){return s?'<span class="st" style="background:'+C[s]+'">'+s+'</span>':'<span class="st" style="background:#8A8499">없음</span>'}
+function run(){
+ var s=A('[data-s]').map(num),ex=s.every(function(x){return x===null});
+ if(ex)s=[2.5,2.5,null,null,null];
+ var g=num($('#goal'));if(g===null)g=2.0;
+ var bad=A('[data-s]').concat([$('#goal')]).some(function(e){return e.value.trim()&&num(e)===null});$('#ex').textContent=bad?'등급은 1.0부터 5.0 사이 숫자로 넣어 주세요.':ex?'지금은 예시(2.5, 목표 2.0)로 계산한 결과예요. 우리 아이 숫자를 넣어 보세요.':'넣은 숫자는 이 휴대폰에만 남고 저희에게 오지 않아요.';
+ var d=s.filter(function(x){return x!==null}),k=d.length,sum=d.reduce(function(a,b){return a+b},0),now=sum/k,left=5-k,need=left?(g*5-sum)/left:null,h='<p>지금까지 평균 <b>'+f(now)+'</b> · 목표 <b>'+f(g)+'</b></p>',best=(sum+left)/5;
+ if(!left)h+='<p class="bigx '+(now<=g+1e-9?'':'bad')+'">'+f(now)+'</p><p>다섯 학기가 모두 끝났어요. '+(now<=g+1e-9?'목표에 도착했어요.':'이제 바꿀 수 있는 건 지원 전략이에요.')+'</p>';
+ else if(need<1-1e-9)h+='<p class="bigx bad">불가능</p><p>남은 '+left+'학기를 모두 1등급으로 채워도 <b>'+f(best)+'</b>까지예요. 목표를 다시 잡아 보세요.</p>';
+ else if(need>=5)h+='<p class="bigx">이미 넉넉해요</p><p>목표를 더 높게 잡아 보세요.</p>';
+ else{h+='<p>남은 '+left+'학기 평균</p><p class="bigx">'+f(need)+'</p><p>'+(need<now-1e-9?'지금보다 <b>'+f(now-need)+'</b>만큼 더 좋아져야 해요.':'지금처럼만 지켜도 목표에 닿아요.')+'</p>';
+  if(need<now-1e-9)for(var i=1;i<left;i++){var n=(g*5-sum-now*i)/(left-i);h+='<div class="wait"><span>'+i+'학기 더 미루면</span><b style="color:'+(n<1-1e-9?'#D1333B':'#3345B8')+'">'+(n<1-1e-9?'불가능':f(n)+' 필요')+'</b></div>'}}
+ $('#r1').innerHTML=h;
+ var q=$('#dept').value,L=D[q],n9=to9(now),g9=to9(g),r='';
+ if(g9===null)r='<p>9등급제로 바꾸는 표가 3.0까지라서, 목표가 3.0보다 크면 도장을 못 찍어요.</p>';
+ else{
+  var W=L.map(function(u){return [u,st(u[2],now),st(u[2],g)]}),X=W.filter(function(w){return w[2]!=='불합격'||(w[1]&&w[1]!=='불합격')});
+  var ch=X.filter(function(w){return w[1]!==w[2]}),same=X.filter(function(w){return w[1]===w[2]});
+  var up=g<now-1e-9;if(!up)ch=[];same=up?same:W.filter(function(w){return w[1]&&w[1]!=='불합격'});if(!up)W.forEach(function(w){w[2]=w[1]});var pick=(ch.length?ch:same).slice(0,22);if(ch.length&&ch.length<8)pick=ch.concat(same.slice(0,8-ch.length));
+  r='<p><b>'+q+'</b> · 지금 '+f(now)+(n9===null?'':' → 9등급제 약 '+n9.toFixed(1))+' / 목표 '+f(g)+' → 약 '+g9.toFixed(1)+'</p>'+(ch.length?'<p>목표를 이루면 도장이 바뀌는 대학이에요.</p>':'<p>지금 성적으로 도장이 찍히는 대학이에요.</p>')+'<div class="u uh"><span></span><span>지금</span><span>목표</span></div>'+pick.map(function(w){return '<div class="u"><div><b>'+w[0][0]+'</b><small>'+w[0][1]+' · 작년 '+w[0][2].toFixed(2)+'<br>'+w[0][3]+'</small></div>'+badge(w[1])+badge(w[2])+'</div>'}).join('')+(n9===null?'<p class="saved">지금 평균이 3.0보다 크면 9등급제로 바꾸는 표가 없어서 "없음"으로 나와요.</p>':'')+(pick.length?'':'<p>이 등급에서 도장이 찍히는 대학이 표에 없어요. 다른 학과를 골라 보세요.</p>')}
+ $('#r2').innerHTML=r;
+ var t=0,m=0;A('[data-c]').forEach(function(e){var c=parseInt(e.value)||0;t+=c;m+=c*e.dataset.c});$('#avg').textContent=t?t+'과목 평균 '+f(m/t)+'등급':'과목 수를 넣으면 평균이 나와요';
+}
+var kd=N+'-dept';try{var z=localStorage.getItem(kd);if(z&&D[z])$('#dept').value=z}catch(e){}
+$('#dept').addEventListener('change',function(){try{localStorage.setItem(kd,this.value)}catch(e){}run()});
+A('main input').forEach(function(e){e.addEventListener('input',run)});run();
+});
+  </script>
+
+  <a class="cta" href="https://open.kakao.com/o/gGF4WrZi">💬 2028 입시정보방 들어가기</a>
+  <p class="cta-sub">궁금한 점은 입시정보방에서 편하게 물어보세요.</p>
+  <footer>@donghaeng2728 · 동행교육</footer>
+</main>
+<nav class="dock" aria-label="입시정보방"><div class="in">
+  <a href="https://open.kakao.com/o/gGF4WrZi">2028 입시정보방 입장하기 →</a>
+  <span class="lbl">📌 <b>매일 입시 뉴스</b>, 매주 꿀팁을 함께 봐요</span>
+</div></nav>
+<script>
+(function(){
+  var key='20270102-gyesan',s={};try{s=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+  var els=[].slice.call(document.querySelectorAll('main input'));
+  function count(){['k','j'].forEach(function(t){var o=document.getElementById('n-'+t);if(o)o.textContent=document.querySelectorAll('input[data-t="'+t+'"]:checked').length})}
+  els.forEach(function(e,i){
+    var c=e.type==='checkbox';
+    if(s[i]!==undefined){if(c)e.checked=s[i];else e.value=s[i]}
+    e.addEventListener(c?'change':'input',function(){s[i]=c?e.checked:e.value;try{localStorage.setItem(key,JSON.stringify(s))}catch(x){}count()});
+  });
+  count();
+})();
+</script>
+</body>
+</html>
