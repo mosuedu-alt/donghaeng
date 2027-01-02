@@ -55,7 +55,12 @@ b{font-weight:800}
 .room .t{font-size:20px;font-weight:900;line-height:1.4;margin:0 0 4px}
 .room .s{font-size:17px;font-weight:900;color:#B52A0B;margin:0 0 14px}
 .room ul{list-style:none;padding:0;margin:0 0 16px}
-.room li{margin:8px 0}
+.room li{margin:6px 0;padding-left:28px;position:relative}
+.room li::before{content:"✓";position:absolute;left:4px;color:#B52A0B;font-weight:900}
+.room .h{font-weight:900;font-size:17px;margin:0 0 6px}
+.room .gift{background:#FFFCF0;border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.room .gift p:last-child{margin:0}
+.room .last{text-align:center;font-weight:900;color:#B52A0B;margin:0 0 10px}
 .room .join{display:block;text-align:center;background:#1F1A2E;color:#FFE14A;font-weight:900;font-size:17px;text-decoration:none;padding:16px 10px;border-radius:14px}
 .below{background:#fff;border:2px dashed #1F1A2E;border-radius:16px;text-align:center;font-size:18px;font-weight:900;padding:14px 16px;margin:0 0 26px}
 .cta{display:block;text-align:center;margin:36px 0 8px;background:#FEE500;color:#191919;font-weight:900;text-decoration:none;padding:17px 10px;border-radius:16px;font-size:17px}
@@ -74,17 +79,23 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px}
   <span class="chip">고1·고2 엄마 필독</span>
   <h1>SKY 전 입학사정관의<br><em>내신 역전<br>계산기</em></h1>
   <section class="room">
-    <p class="t">📢 [동행 입시 커뮤니티]</p>
-    <p class="s">학부모님 모집합니다!</p>
-    <p>자녀의 목표 대학을 향해 함께 걸어갈 학부모님들을 모십니다 🙌</p>
-    <p style="margin-bottom:0">✅ 이런 걸 함께합니다</p>
+    <p class="t">💯 서울대 전 입학사정관 진동섭<br>무료 LIVE</p>
+    <p class="s">📌 2월 20일(토) 저녁 7시 · 참가비 0원</p>
+    <p>⚠️ 이 자료만 받고 나가시면 손해예요.<br>모르고 새 학기를 시작하면<br>지나간 1년은 다시 못 채웁니다.</p>
+    <p class="h">LIVE에서 알려 드려요</p>
     <ul>
-      <li>📰 매일 — 입시 뉴스 &amp; 주요 정보 공유</li>
-      <li>💡 매주 — 입시 꿀팁 &amp; 방향성 정리</li>
-      <li>🎯 매월 — 1가정 선정, 자녀 목표 대학·전형 실제 합격생과 학습 방향 컨설팅</li>
-      <li>💬 입시 관련 질문·소통 자유롭게!</li>
+      <li>우리 아이 내신으로 어느 대학까지 되는지</li>
+      <li>교과·정시까지 생기부를 보는 진짜 이유</li>
+      <li>2028 대입, 대학이 생기부를 보는 기준</li>
+      <li>학년별 생기부 설계 전략</li>
     </ul>
-    <a class="join" href="https://donghaeng-live.donghaeng-live-landing.workers.dev/">💬 2028 입시정보방 들어가기</a>
+    <div class="gift">
+      <p class="h">🎁 대기방 입장만 해도 바로 드려요</p>
+      <p>생기부 자기평가표<br>전공별 탐구 주제 DB<br>세특 설계 안내서</p>
+      <p>끝까지 들으시면 <b>7종을 더</b> 드려요.</p>
+    </div>
+    <p class="last">선착순 300명. 다 차면 못 들어옵니다.</p>
+    <a class="join" href="https://donghaeng-live.donghaeng-live-landing.workers.dev/">무료 LIVE 대기방 입장 →</a>
   </section>
   <p class="below">👇 자료는 바로 아래에 있어요</p>
   <p class="pin">📌 숫자만 넣으면 바로 나와요.</p>
@@ -176,13 +187,13 @@ A('main input').forEach(function(e){e.addEventListener('input',run)});run();
 });
   </script>
 
-  <a class="cta" href="https://donghaeng-live.donghaeng-live-landing.workers.dev/">💬 2028 입시정보방 들어가기</a>
-  <p class="cta-sub">궁금한 점은 입시정보방에서 편하게 물어보세요.</p>
+  <a class="cta" href="https://donghaeng-live.donghaeng-live-landing.workers.dev/">무료 LIVE 대기방 입장 →</a>
+  <p class="cta-sub">2월 20일(토) 저녁 7시, 서울대 전 입학사정관 진동섭</p>
   <footer>@donghaeng2728 · 동행교육</footer>
 </main>
-<nav class="dock" aria-label="입시정보방"><div class="in">
-  <a href="https://donghaeng-live.donghaeng-live-landing.workers.dev/">2028 입시정보방 입장하기 →</a>
-  <span class="lbl">📌 <b>매일 입시 뉴스</b>, 매주 꿀팁을 함께 봐요</span>
+<nav class="dock" aria-label="무료 LIVE"><div class="in">
+  <a href="https://donghaeng-live.donghaeng-live-landing.workers.dev/">무료 LIVE 대기방 입장 →</a>
+  <span class="lbl">📌 <b>2월 20일(토) 저녁 7시</b> · 선착순 300명</span>
 </div></nav>
 <script>
 (function(){
